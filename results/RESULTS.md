@@ -193,15 +193,14 @@ value at every tested δ, as required.
 - **exp_4 mean deficit/surplus.** The mean hedging deficit and mean surplus
   of the unrestricted put/call strategies are 11-15% above the paper's
   reported values (see the exp_4 table above), versus close agreement (≤2%)
-  for every other Table 2 statistic and for the no-short strategy. This
-  points to a residual difference in the realized out-of-sample return path
-  used for evaluation (most plausibly the pre-1993 Yahoo/SPY splice
-  propagating into the 120-month lookback quantiles used across many
-  valuation dates, or the specific realized months once the paper's and this
-  run's August-2026 data vintage differ); the precise cause was not
-  isolated within this replication's checks and is reported here as an
-  identified but unresolved gap rather than attributed to a specific
-  mechanism.
+  for every other Table 2 statistic and for the no-short strategy. The
+  deficit-frequency and in-range statistics, which depend only on the sign of
+  realized-versus-calibrated returns, match the paper exactly, so the
+  discrepancy is confined to the conditional magnitude of the deficit/surplus
+  on the realized path rather than to the backward-LP/self-financing formulas
+  of Section 5.3. The cause was not identified: it was not isolated to a
+  specific mechanism (for example the pre-1993 Yahoo/SPY splice or the
+  August-2026 data vintage) within this replication's checks.
 
 ## Not reproduced
 
