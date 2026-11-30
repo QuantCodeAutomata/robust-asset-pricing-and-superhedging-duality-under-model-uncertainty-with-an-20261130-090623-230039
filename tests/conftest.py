@@ -46,3 +46,30 @@ def sp500_slice(request: pytest.FixtureRequest, has_market_data_credentials: boo
     )
     cache_file.write_text(json.dumps({"bars": bars.to_json(orient="split", date_format="iso"), "meta": {}}))
     return bars, meta
+
+
+@pytest.fixture(scope="session")
+def sp500_monthly_slice(request: pytest.FixtureRequest, has_market_data_credentials: bool):
+    """A short cached monthly S&P 500 price-index slice (the production
+    ``load_sp500_monthly`` path) used to exercise the calibration pipeline on
+    real data with proportionally shorter lookback windows than the paper's
+    36/60/120-month calibration."""
+    if not has_market_data_credentials:
+        pytest.skip("DATALOADER_API_KEY / MASSIVE_API_KEY not set")
+    cache_dir = request.config.cache.mkdir("sp500_monthly_slice_cache")
+    cache_file = cache_dir / "series.json"
+    import json
+
+    import pandas as pd
+
+    if cache_file.exists():
+        payload = json.loads(cache_file.read_text())
+        series = pd.read_json(payload["series"], typ="series", orient="split")
+        series.index = pd.to_datetime(series.index)
+        return series, payload["meta"]
+
+    from data.data_loader import load_sp500_monthly
+
+    series, meta = load_sp500_monthly("2014-01-01", "2017-12-31")
+    cache_file.write_text(json.dumps({"series": series.to_json(orient="split", date_format="iso"), "meta": {}}))
+    return series, meta
