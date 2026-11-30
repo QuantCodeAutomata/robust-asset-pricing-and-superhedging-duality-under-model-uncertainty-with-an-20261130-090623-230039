@@ -25,9 +25,12 @@ EXAMPLE_2_1_Q2 = (0.75, 0.25)  # Q_2 = (3/4, 1/4), Section 2.2
 # exp_2: multi-period superhedging duality on a finite event tree (Section 4)
 # ---------------------------------------------------------------------------
 
-EXP2_N_PERIODS = 2  # T, number of periods of the synthetic event tree; the paper's general theorems (4.2, 4.3) are period-generic, and Section 5 implements T=2, so T=2 is used here (not specified for a separate general-purpose synthetic tree)
+EXP2_N_PERIODS = 3  # T, number of periods of the synthetic event tree; Theorems 4.2/4.3 are stated for general T, and Section 5's application uses T=2 (p.33), so T=3 is used here to also exercise the general backward-LP algorithm beyond the two-period case (not specified for a separate general-purpose synthetic tree)
 EXP2_BRANCHING = 3  # branching factor per node (trinomial), matching the trinomial construction used throughout Section 5 (p.33)
+EXP2_N_SECURITIES = 2  # M, number of risky securities in the synthetic tree; not specified for a general-purpose tree beyond Section 5's single-security trinomial application
 EXP2_INTEREST_RATE = 0.02  # one-period deterministic interest rate r, matching the Section 5.1 annual 2% benchmark rate
+EXP2_RETURN_SPREAD = 0.15  # half-width of the symmetric per-branch gross-return perturbation around 1+r used to build the synthetic tree; not specified in the paper
+EXP2_SEED = 20260202  # RNG seed for the synthetic tree and claim construction; not specified in the paper
 EXP2_PRIMAL_DUAL_TOLERANCE = 1e-9  # tolerance used to flag a primal/dual gap as numerically non-negligible; the paper reports maximum gaps of order 1e-12/1e-13 (Section 5.2) without stating a formal tolerance
 
 # ---------------------------------------------------------------------------

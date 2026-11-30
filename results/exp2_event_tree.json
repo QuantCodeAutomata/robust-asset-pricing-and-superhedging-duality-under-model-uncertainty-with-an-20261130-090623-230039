@@ -1,0 +1,21 @@
+{
+  "n_periods": 3,
+  "branching": 3,
+  "n_securities": 2,
+  "interest_rate": 0.02,
+  "n_nodes": 40,
+  "n_terminal_states": 27,
+  "strike": 100.0,
+  "unrestricted": {
+    "superhedging_price_primal": 13.612965351392837,
+    "complete_dual_value": 13.612965351392726,
+    "max_node_wise_primal_vs_local_dual_gap": 3.375077994860476e-14,
+    "root_primal_vs_complete_dual_gap": 1.1191048088221578e-13
+  },
+  "short_sale_constrained": {
+    "superhedging_price_primal": 60.051956199474276,
+    "complete_dual_value": 60.051956199474276,
+    "max_node_wise_primal_vs_local_dual_gap": 0.0,
+    "root_primal_vs_complete_dual_gap": 0.0
+  }
+}
