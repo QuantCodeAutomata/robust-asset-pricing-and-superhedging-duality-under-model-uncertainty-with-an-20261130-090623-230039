@@ -43,7 +43,7 @@ SP500_START_DATE = "1990-01-01"  # paper: "January 1990 through August 2026" (Se
 SP500_END_DATE_PAPER = "2026-08-31"  # paper's stated end of the price series (Section 5.1, p.32)
 
 ANNUAL_RISK_FREE_RATE = 0.02  # baseline annual risk-free rate, Section 5.1, p.32
-MONTHLY_RISK_FREE_GROSS_RETURN = ANNUAL_RISK_FREE_RATE  # placeholder; R is computed as (1+rate)**(1/12) in src/calibration.py, Section 5.1
+MONTHLY_RISK_FREE_GROSS_RETURN = ANNUAL_RISK_FREE_RATE  # annual rate stored here; R = (1+rate)**(1/12) is computed in src/calibration.py, Section 5.1
 
 QUANTILE_LOOKBACK_MONTHS = 120  # lookback window for the 5th/50th/95th empirical return quantiles (Section 5.1, p.32)
 QUANTILE_LOWER = 0.05  # lower quantile defining the "down" state g_d,t (Section 5.1)
@@ -64,7 +64,6 @@ PRIMAL_DUAL_GAP_TOLERANCE = 1e-6  # tolerance used to flag a primal/dual pricing
 
 LP_POSITION_BOUND = 1.0e4  # finite box bound on stock/bond positions used to keep every superhedging LP bounded; not specified in the paper, chosen large relative to the percentage-of-index scale of the problem
 
-# Universe/time-budget note: exp_3, exp_4 and exp_5 operate on a single
-# instrument (the S&P 500 index proxy) over the full paper sample period, so
-# no universe-size reduction is needed; the only run-time-sensitive axis is
-# the 317-date rolling loop, which is always executed at its full paper size.
+# exp_3, exp_4 and exp_5 operate on a single instrument (the S&P 500 index
+# proxy) over the full paper sample period, so no universe-size reduction is
+# needed; the 317-date rolling loop is always executed at its full paper size.

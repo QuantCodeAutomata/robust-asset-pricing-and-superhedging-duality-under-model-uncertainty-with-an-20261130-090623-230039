@@ -9,11 +9,10 @@ before t:
 * the data-supported probability family A_t(delta) built from the
   componentwise min/max of the three kernels, expanded by delta.
 
-Custom implementation (paper Section 5.1, Eq. for Jeffreys correction and
-exponential tilting); Context7 was consulted for ``scipy.optimize`` root
-finding (``brentq``), which is used as-is for the one-dimensional tilting
-equation -- no higher-level library implements this paper-specific
-calibration.
+Custom implementation (paper Section 5.1, Jeffreys correction and
+exponential-tilting equations); the one-dimensional tilting equation is
+solved with ``scipy.optimize.brentq``, since no higher-level library
+implements this paper-specific calibration.
 """
 from __future__ import annotations
 

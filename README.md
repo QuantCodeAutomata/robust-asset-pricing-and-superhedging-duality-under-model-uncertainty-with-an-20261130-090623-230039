@@ -1,10 +1,13 @@
 # Robust Asset Pricing and Superhedging Duality under Model Uncertainty, with and without Short-Sale Constraints
 
-Replication of selected experiments from "Robust asset pricing and superhedging
+Replication of five experiments from "Robust asset pricing and superhedging
 duality under model uncertainty with and without short-sale constraints".
 
-This repository is a work in progress; this README is updated as experiments
-are completed. See `results/RESULTS.md` for the current findings.
+The five experiments (single-period no-arbitrage characterization,
+multi-period superhedging duality, rolling S&P 500 calibration and pricing,
+out-of-sample hedge evaluation, and the delta-sensitivity analysis) have been
+run at their full paper configuration. See `results/RESULTS.md` for the
+comparison against the paper's reported values.
 
 ## Layout
 

@@ -12,11 +12,10 @@ reduces its local, one-period step to the same two linear programs:
   states, subject to a (super)martingale condition and optional probability
   bounds.
 
-Context7 was consulted for `scipy.optimize.linprog` (SciPy is already a
-required dependency; no higher-level portfolio/LP library in the approved
-list offers a generic small-scale primal/dual LP pair for this bespoke
+Solved with `scipy.optimize.linprog`; no higher-level portfolio/LP library
+offers a generic small-scale primal/dual LP pair for this bespoke
 superhedging formulation, so the two solvers below are a custom
-implementation of the paper's linear programs, Sections 2-4).
+implementation of the paper's linear programs, Sections 2-4.
 """
 from __future__ import annotations
 
