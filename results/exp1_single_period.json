@@ -1,0 +1,151 @@
+{
+  "interest_rate": 0.02,
+  "strict_positivity_eps": 1e-08,
+  "theorem_2_1_arbitrage_free_market": {
+    "gains": [
+      [
+        -1.0107154444690287,
+        -2.4015990204062194
+      ],
+      [
+        -0.47578536929179166,
+        -0.1708997304123151
+      ],
+      [
+        -0.32664549234578094,
+        0.8381701351619981
+      ],
+      [
+        0.7931527907335623,
+        -0.04564099680064837
+      ]
+    ],
+    "strictly_positive_martingale_measure_exists": true,
+    "martingale_measure_Q": [
+      1e-06,
+      0.5150592324068801,
+      0.12464090568799341,
+      0.36029886190512644
+    ],
+    "martingale_check_E_Q_gains": [
+      5.551115123125783e-17,
+      1.734723475976807e-17
+    ],
+    "direct_arbitrage_check_unrestricted": false
+  },
+  "theorem_2_1_2_2_dominating_asset_market": {
+    "gains": [
+      [
+        0.0
+      ],
+      [
+        0.5
+      ],
+      [
+        1.0
+      ]
+    ],
+    "strictly_positive_martingale_measure_exists": false,
+    "strictly_positive_supermartingale_measure_exists": false,
+    "direct_arbitrage_check_unrestricted": true,
+    "direct_arbitrage_check_constrained": true
+  },
+  "theorem_2_1_vs_2_2_short_sale_only_arbitrage_market": {
+    "gains": [
+      [
+        -1.0
+      ],
+      [
+        -1.0
+      ]
+    ],
+    "strictly_positive_martingale_measure_exists": false,
+    "strictly_positive_supermartingale_measure_exists": true,
+    "supermartingale_measure_Q": [
+      1e-06,
+      0.999999
+    ],
+    "direct_arbitrage_check_unrestricted": true,
+    "direct_arbitrage_check_constrained": false
+  },
+  "theorem_2_3_weak_condition": {
+    "market": "short-sale-only arbitrage",
+    "family": [
+      [
+        0.9,
+        0.1
+      ],
+      [
+        0.1,
+        0.9
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "weak_condition_infima": [
+      -1.0
+    ],
+    "weak_condition_holds": true,
+    "no_arbitrage_constrained_holds": true
+  },
+  "theorem_2_4_strong_condition": {
+    "market": "short-sale-only arbitrage",
+    "family": [
+      [
+        0.9,
+        0.1
+      ],
+      [
+        0.1,
+        0.9
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "strong_condition_suprema": [
+      -1.0
+    ],
+    "strong_condition_holds": true,
+    "no_arbitrage_constrained_holds": true
+  },
+  "example_2_1": {
+    "gains": [
+      [
+        1.0,
+        -1.0
+      ],
+      [
+        -1.0,
+        2.0
+      ]
+    ],
+    "family_Q1_Q2": [
+      [
+        0.25,
+        0.75
+      ],
+      [
+        0.75,
+        0.25
+      ]
+    ],
+    "weak_condition_infima": [
+      -0.5,
+      -0.25
+    ],
+    "weak_condition_holds": true,
+    "portfolio_h": [
+      1.0,
+      1.0
+    ],
+    "terminal_gain_G_star": [
+      0.0,
+      1.0
+    ],
+    "is_short_sale_constrained_arbitrage": true
+  }
+}
