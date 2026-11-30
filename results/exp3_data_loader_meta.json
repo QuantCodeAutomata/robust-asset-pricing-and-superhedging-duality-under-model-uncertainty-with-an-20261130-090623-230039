@@ -1,0 +1,52 @@
+{
+  "n_months_loaded": 440,
+  "date_range": [
+    "1990-01-31",
+    "2026-08-31"
+  ],
+  "n_valuation_dates": 317,
+  "ticker_details": [
+    {
+      "ticker": "SPY",
+      "alias": "spy",
+      "columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "data_source": "yahoo",
+      "security_id": "BBG001S72SM3",
+      "identity_method": "figi",
+      "segments": [
+        {
+          "ticker": "SPY",
+          "start": "2003-09-10",
+          "end": "2026-08-31"
+        }
+      ],
+      "window": [
+        "1993-01-29",
+        "2026-08-31"
+      ],
+      "warnings": [
+        "start moved to 2003-09-10",
+        "yahoo has 8454 bars vs massive 5780"
+      ],
+      "adjusted_for_dividends": false,
+      "price_decimals": 4
+    }
+  ],
+  "non_massive_source": {
+    "SPY": "yahoo"
+  },
+  "pre_inception_splice": {
+    "source": "yahoo_finance_gspc_direct",
+    "reason": "SPY ETF and Massive I:SPX are both unavailable before 1993-01-29",
+    "months_spliced": 36,
+    "overlap_month": "1993-01-31",
+    "scale_factor": 0.10013560354217568
+  },
+  "load_and_calibration_seconds": 0.5848150253295898
+}
